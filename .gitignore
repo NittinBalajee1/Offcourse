@@ -1,0 +1,82 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.aws/
+.ssh/
+private/
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*-login.txt
+
+# Python environments, caches, and packaging
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# JavaScript dependencies and generated files (keep package-lock.json)
+node_modules/
+.vite/
+.sites-runtime/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Generated research, reports, local runtime state, and temporary files
+output/
+outputs/
+tmp/
+temp/
+*.log
+*.tmp
+*.bak
+/capstone-lab/*-results.json
+/capstone-lab/relay-status.json
+/capstone-lab/simulator-dependencies.json
+/capstone-lab/synthetic-data/
+/capstone-lab/Capstone Team Access.zip
+/capstone-lab/team-access/endpoint.json
+/capstone-lab/team-access/known_hosts
+/capstone-lab/team-access/*.pdf
+
+# VM disks, snapshots, and provisioning media
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.iso
+*.ova
+*.ovf
+*.sav
+
+# Editor, operating-system, and local agent files
+.idea/
+.vscode/
+.codex/
+.agents/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*

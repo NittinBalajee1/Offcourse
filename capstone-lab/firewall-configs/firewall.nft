@@ -1,0 +1,33 @@
+flush ruleset
+table inet capstone {
+ counter input_denied {}
+ counter output_denied {}
+ counter dmz_management_denied {}
+ counter dmz_private_denied {}
+ counter dmz_host_denied {}
+ counter forward_denied {}
+ chain input {
+  type filter hook input priority 0; policy drop;
+  iifname "lo" accept
+  ct state invalid counter name input_denied drop
+  ct state established,related accept
+  iifname "mgmt0" ip saddr 192.168.57.1 ip daddr 192.168.57.10 tcp dport 22 ct state new accept
+  iifname "mgmt0" ip saddr 192.168.57.1 ip daddr 192.168.57.10 tcp dport 2222 ct state new accept
+  iifname "dmz0" counter name dmz_management_denied drop
+  counter name input_denied drop
+ }
+ chain forward {
+  type filter hook forward priority 0; policy drop;
+  iifname "dmz0" ip daddr 10.20.20.0/24 counter name dmz_private_denied drop
+  iifname "dmz0" ip daddr 192.168.57.0/24 counter name dmz_host_denied drop
+  counter name forward_denied drop
+ }
+ chain output {
+  type filter hook output priority 0; policy drop;
+  oifname "lo" accept
+  ct state established,related accept
+  oifname "dmz0" ip daddr 10.20.10.10 tcp dport {22,6379,27017} accept
+  oifname "protected0" ip daddr 10.20.20.10 tcp dport {22,18080} accept
+  counter name output_denied drop
+ }
+}
